@@ -8,6 +8,7 @@ Find the PDF. Check it isn't retracted. Check its citation data. Tag it. File it
 [![Release](https://img.shields.io/github/v/release/noahweidig/refwright?style=flat-square&color=5b7cfa)](https://github.com/noahweidig/refwright/releases)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-5b7cfa?style=flat-square)](LICENSE)
 [![Zotero](https://img.shields.io/badge/Zotero-8%2B-cc2936?style=flat-square)](https://www.zotero.org)
+[![Zotero Plugins grade](https://zoteroplugins.org/badge/refwright.svg)](https://zoteroplugins.org/p/refwright)
 
 <img src="docs/img/icons/lock-keyhole.svg" width="16" align="top" alt=""> No accounts &nbsp;·&nbsp; No analytics &nbsp;·&nbsp; No server &nbsp;·&nbsp; <img src="docs/img/icons/wand-sparkles.svg" width="16" align="top" alt=""> AI is optional
 
