@@ -4,6 +4,12 @@ icon: lucide/history
 
 # Changelog
 
+## 0.9.2
+
+- PDF reader: a blue progress bar across the top follows your scroll position, also in Reading Mode and focused mode.
+- Reading status icons turn white on a selected row, so they stay visible.
+- Focused reading mode no longer leaves an empty strip and tab bar icons above the page.
+
 ## 0.9.1
 
 - Duplicates: items marked as not duplicates are removed from Zotero's Duplicate Items view, which refreshes after marking.
