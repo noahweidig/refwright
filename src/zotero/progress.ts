@@ -1,4 +1,6 @@
 /** Blue scroll progress bar across the top of the PDF. Lives in the PDF view, so focused mode and Reading Mode keep it. */
+import { getPref } from "../utils/prefs";
+
 const ID = "refwright-progress";
 const cleanups = new Set<() => void>();
 const scanning = new WeakSet<Window>();
@@ -39,7 +41,9 @@ function mount(doc: Document) {
   bar.style.cssText =
     "position:fixed;top:0;left:0;height:4px;width:0;background:#1a73e8;z-index:2147483647;pointer-events:none";
   doc.body.append(bar);
+  // also runs on the timer, so the setting applies to open readers
   const update = () => {
+    bar.hidden = !getPref("reader.progressBar" as any);
     const max = scroller.scrollHeight - scroller.clientHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / max)) : 0;
     bar.style.width = `${p * 100}%`;

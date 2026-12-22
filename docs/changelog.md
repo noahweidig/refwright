@@ -4,6 +4,10 @@ icon: lucide/history
 
 # Changelog
 
+## 0.9.5
+
+- New setting under PDF reader to turn the scroll progress bar off.
+
 ## 0.9.4
 
 - Version bump only.
