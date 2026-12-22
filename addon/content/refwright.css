@@ -765,6 +765,10 @@
 .drag-image-container .row.selected .refwright-read {
   fill: var(--accent-white);
 }
+.virtualized-table:focus-within .row.selected .refwright-cell,
+.drag-image-container .row.selected .refwright-cell {
+  color: var(--accent-white);
+}
 
 /* fix list (library health, preprint upgrade) */
 .refwright-fx-type {

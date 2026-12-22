@@ -4,6 +4,11 @@ icon: lucide/history
 
 # Changelog
 
+## 0.9.3
+
+- RefWright column text turns white on a selected row.
+- Closing a PDF now frees its progress bar timers and listeners.
+
 ## 0.9.2
 
 - PDF reader: a blue progress bar across the top follows your scroll position, also in Reading Mode and focused mode.
