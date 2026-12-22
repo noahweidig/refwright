@@ -282,3 +282,21 @@ dup-keep-all = Keep all
 dup-remember = Use this action by default
 dup-auto-merged = Merged { $count } duplicate items
 focus-toggle = Toggle Focused Reading Mode
+
+col-cited = Cited
+col-reading-status = Reading status
+col-read-time = Read time
+col-relevance = Relevance
+lbl-reject = Reject
+coll-in-count = { $count ->
+    [one] In { $count } collection
+   *[other] In { $count } collections
+}
+route-ranking-failed = { $mode } ranking failed ({ $error }). Used offline ranking.
+ai-need-key = Add an API key and model in RefWright settings > AI
+summary-from-abstract = Summarized from the abstract
+summary-from-pdf = Summarized from PDF text
+tags-source-library = Your library
+tags-source-keywords = Keywords
+upgrade-via-crossref = Crossref link
+upgrade-via-title = title and author

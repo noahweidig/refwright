@@ -1,3 +1,4 @@
+import { viaName } from "./names";
 import { isPreprintDoi } from "../core/health";
 import { pool } from "../core/http";
 import {
@@ -97,7 +98,7 @@ export async function scanPreprints(
       title: f.title || s("lbl-untitled"),
       itemType: "preprint",
       lines: [
-        `${cite(p.record)} · ${p.record.doi} · ${s("upgrade-via", { via: p.via })}`,
+        `${cite(p.record)} · ${p.record.doi} · ${s("upgrade-via", { via: viaName(p.via) })}`,
         dupe && dupe !== item.id ? s("upgrade-already") : "",
         p.record.title && p.record.title !== f.title ? p.record.title : "",
       ].filter(Boolean),

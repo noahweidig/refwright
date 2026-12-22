@@ -331,7 +331,7 @@ export function parseModels(p: ProviderInfo, j: any): string[] {
   return list
     .map((m) => String(m.id ?? m.name ?? "").replace(/^models\//, ""))
     .filter(Boolean)
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
 }
 
 export async function complete(

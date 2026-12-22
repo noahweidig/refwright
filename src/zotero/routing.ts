@@ -1,3 +1,4 @@
+import { getString } from "../utils/locale";
 import {
   RouterIndex,
   RouteOptions,
@@ -122,7 +123,12 @@ export async function routeItems(
         sugg = await remoteRank(ri, mode, c, signal);
       } catch (e: any) {
         if (signal?.aborted) throw e;
-        note = `${mode === "llm" ? "LLM" : "Embedding"} ranking failed (${e?.message ?? e}). Used offline ranking.`;
+        note = getString("route-ranking-failed", {
+          args: {
+            mode: mode === "llm" ? "LLM" : "Embedding",
+            error: String(e?.message ?? e),
+          },
+        });
       }
     }
     sugg ??= c.index.rank(ri);

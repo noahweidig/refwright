@@ -7,14 +7,13 @@
   onload="Zotero.__addonInstance__.hooks.onPrefsEvent('load', { window })"
 >
   <groupbox class="refwright-group">
-    <label><html:h2>General</html:h2></label>
-    <description class="refwright-pref-desc"
-      >The contact email is sent to Unpaywall, NCBI, Europe PMC, Crossref and
-      OpenAlex, as their polite-use rules ask. No accounts, no
-      analytics.</description
-    >
+    <label><html:h2 data-l10n-id="pref-general"></html:h2></label>
+    <description
+      class="refwright-pref-desc"
+      data-l10n-id="pref-the-contact-email-is-sent-to-unpaywall-n"
+    ></description>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Contact email" style="min-width: 150px" />
+      <label data-l10n-id="pref-value-contact-email" style="min-width: 150px" />
       <html:input
         type="text"
         preference="contactEmail"
@@ -23,7 +22,7 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Batch tag" style="min-width: 150px" />
+      <label data-l10n-id="pref-value-batch-tag" style="min-width: 150px" />
       <html:input
         type="text"
         preference="batchTag"
@@ -32,39 +31,39 @@
     </hbox>
     <checkbox
       preference="reportNote"
-      label="Write a report note on items with problems"
+      data-l10n-id="pref-label-write-a-report-note-on-items-with"
     />
     <checkbox
       preference="previewOnly"
-      label="Preview only: show which source would supply each PDF, change nothing"
+      data-l10n-id="pref-label-preview-only-show-which-source-wou"
     />
     <checkbox
       preference="rememberMisses"
-      label="Skip items with no open-access copy for 1 day"
+      data-l10n-id="pref-label-skip-items-with-no-open-access-cop"
     />
     <hbox
-      ><button id="refwright-forget-misses" label="Forget remembered misses"
+      ><button
+        id="refwright-forget-misses"
+        data-l10n-id="pref-label-forget-remembered-misses"
     /></hbox>
     <checkbox
       preference="ui.column"
-      label="Show the RefWright column (restart)"
+      data-l10n-id="pref-label-show-the-refwright-column-restart"
     />
     <checkbox
       preference="ui.itemSection"
-      label="Show the RefWright item pane section (restart)"
+      data-l10n-id="pref-label-show-the-refwright-item-pane-secti"
     />
   </groupbox>
   <groupbox class="refwright-group">
-    <label><html:h2>Reading queue</html:h2></label>
-    <description class="refwright-pref-desc"
-      >Status is stored as refwright:read: tags, so it syncs with your library.
-      Read time comes from the text Zotero indexed from each PDF. Relevance
-      compares unread items with the papers you are reading or have finished in
-      the selected collection.</description
-    >
+    <label><html:h2 data-l10n-id="pref-reading-queue"></html:h2></label>
+    <description
+      class="refwright-pref-desc"
+      data-l10n-id="pref-status-is-stored-as-refwright-read-tags"
+    ></description>
     <hbox align="center" class="refwright-pref-row">
       <label
-        value="Reading speed (words per minute)"
+        data-l10n-id="pref-value-reading-speed-words-per-minute"
         style="min-width: 150px"
       />
       <html:input
@@ -75,18 +74,21 @@
         style="width: 80px"
       ></html:input>
     </hbox>
-    <checkbox preference="queue.autoUnread" label="Mark new items as Unread" />
+    <checkbox
+      preference="queue.autoUnread"
+      data-l10n-id="pref-label-mark-new-items-as-unread"
+    />
     <checkbox
       preference="queue.autoReading"
-      label="Mark Unread items as Reading when I open their PDF"
+      data-l10n-id="pref-label-mark-unread-items-as-reading-when"
     />
   </groupbox>
   <groupbox class="refwright-group">
-    <label><html:h2>PDF sources</html:h2></label>
-    <description class="refwright-pref-desc"
-      >Unpaywall, PubMed Central and OpenAlex links are always on. Sources run
-      in a fixed order and stop at the first valid PDF.</description
-    >
+    <label><html:h2 data-l10n-id="pref-pdf-sources"></html:h2></label>
+    <description
+      class="refwright-pref-desc"
+      data-l10n-id="pref-unpaywall-pubmed-central-and-openalex-li"
+    ></description>
     <checkbox
       class="refwright-check"
       preference="src.europepmc"
@@ -110,7 +112,7 @@
     />
     <checkbox
       preference="src.preprints"
-      label="Preprint servers and repositories"
+      data-l10n-id="pref-label-preprint-servers-and-repositories"
     />
     <checkbox class="refwright-check" preference="src.hal" label="HAL" />
     <checkbox class="refwright-check" preference="src.doaj" label="DOAJ" />
@@ -122,26 +124,29 @@
     />
     <checkbox
       preference="internetArchive"
-      label="Retry dead links through the Internet Archive"
+      data-l10n-id="pref-label-retry-dead-links-through-the-inter"
     />
     <checkbox
       preference="publisherFallback"
-      label="Last resort: free-to-read publisher pages, using Zotero's own downloader and your browser session"
+      data-l10n-id="pref-label-last-resort-free-to-read-publisher"
     />
     <checkbox
       preference="titleLookup"
-      label="Look up title-only items (exact title and year within 1)"
+      data-l10n-id="pref-label-look-up-title-only-items-exact-tit"
     />
     <checkbox
       preference="fillDoi"
-      label="Write a found DOI into an empty DOI field"
+      data-l10n-id="pref-label-write-a-found-doi-into-an-empty-do"
     />
     <checkbox
       preference="recordOpenAlexId"
-      label="Record the OpenAlex ID in Extra"
+      data-l10n-id="pref-label-record-the-openalex-id-in-extra"
     />
     <hbox align="center" class="refwright-pref-row">
-      <label value="OpenAlex API key" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-openalex-api-key"
+        style="min-width: 150px"
+      />
       <html:input
         type="password"
         preference="key.openalex"
@@ -150,14 +155,17 @@
     </hbox>
     <checkbox
       preference="useHosted"
-      label="Use OpenAlex hosted full text (needs the key)"
+      data-l10n-id="pref-label-use-openalex-hosted-full-text-need"
     />
     <checkbox
       preference="preferHosted"
-      label="Try hosted text before OpenAlex links"
+      data-l10n-id="pref-label-try-hosted-text-before-openalex-li"
     />
     <hbox align="center" class="refwright-pref-row">
-      <label value="CORE API key (optional)" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-core-api-key-optional"
+        style="min-width: 150px"
+      />
       <html:input
         type="password"
         preference="key.core"
@@ -165,7 +173,10 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Semantic Scholar key (optional)" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-semantic-scholar-key-optional"
+        style="min-width: 150px"
+      />
       <html:input
         type="password"
         preference="key.s2"
@@ -174,14 +185,16 @@
     </hbox>
   </groupbox>
   <groupbox class="refwright-group">
-    <label><html:h2>AI (optional)</html:h2></label>
-    <description class="refwright-pref-desc"
-      >Each provider keeps its own key, model and base URL. Keys live in Zotero
-      prefs and go only to the provider you choose. Ollama and a local custom
-      server stay on your machine.</description
-    >
+    <label><html:h2 data-l10n-id="pref-ai-optional"></html:h2></label>
+    <description
+      class="refwright-pref-desc"
+      data-l10n-id="pref-each-provider-keeps-its-own-key-model-an"
+    ></description>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Language model" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-language-model"
+        style="min-width: 150px"
+      />
       <menulist preference="ai.provider"
         ><menupopup
           ><menuitem value="openai" label="OpenAI" /><menuitem
@@ -196,39 +209,47 @@
             value="cohere"
             label="Cohere" /><menuitem
             value="custom"
-            label="Custom (OpenAI-compatible)" /><menuitem
+            data-l10n-id="pref-label-custom-openai-compatible" /><menuitem
             value="ollama"
-            label="Ollama (local)" /></menupopup
+            data-l10n-id="pref-label-ollama-local" /></menupopup
       ></menulist>
     </hbox>
     <hbox align="center" class="refwright-pref-row"
-      ><label value="Model" style="min-width: 150px" /><html:input
+      ><label
+        data-l10n-id="pref-value-model"
+        style="min-width: 150px" /><html:input
         id="refwright-ai-model"
         type="text"
         style="flex: 1"
       ></html:input
     ></hbox>
     <hbox align="center" class="refwright-pref-row"
-      ><label value="API key" style="min-width: 150px" /><html:input
+      ><label
+        data-l10n-id="pref-value-api-key"
+        style="min-width: 150px" /><html:input
         id="refwright-ai-key"
         type="password"
         style="flex: 1"
       ></html:input
     ></hbox>
     <hbox align="center" class="refwright-pref-row"
-      ><label value="Base URL" style="min-width: 150px" /><html:input
+      ><label
+        data-l10n-id="pref-value-base-url"
+        style="min-width: 150px" /><html:input
         id="refwright-ai-base"
         type="text"
         style="flex: 1"
       ></html:input
     ></hbox>
     <hbox align="center"
-      ><button id="refwright-ai-test" label="Test connection" /><label
+      ><button
+        id="refwright-ai-test"
+        data-l10n-id="pref-label-test-connection" /><label
         id="refwright-ai-result"
         class="refwright-pref-desc"
     /></hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Embeddings" style="min-width: 150px" />
+      <label data-l10n-id="pref-value-embeddings" style="min-width: 150px" />
       <menulist preference="ai.embedProvider"
         ><menupopup
           ><menuitem value="openai" label="OpenAI" /><menuitem
@@ -237,20 +258,22 @@
             value="cohere"
             label="Cohere" /><menuitem
             value="custom"
-            label="Custom (OpenAI-compatible)" /><menuitem
+            data-l10n-id="pref-label-custom-openai-compatible" /><menuitem
             value="ollama"
-            label="Ollama (local)" /></menupopup
+            data-l10n-id="pref-label-ollama-local" /></menupopup
       ></menulist>
     </hbox>
     <hbox align="center" class="refwright-pref-row"
-      ><label value="Embedding model" style="min-width: 150px" /><html:input
+      ><label
+        data-l10n-id="pref-value-embedding-model"
+        style="min-width: 150px" /><html:input
         id="refwright-ai-embed"
         type="text"
         style="flex: 1"
       ></html:input
     ></hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Temperature" style="min-width: 150px" />
+      <label data-l10n-id="pref-value-temperature" style="min-width: 150px" />
       <html:input
         type="text"
         preference="ai.temperature"
@@ -258,7 +281,10 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Max tokens (0 = default)" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-max-tokens-0-default"
+        style="min-width: 150px"
+      />
       <html:input
         type="number"
         preference="ai.maxTokens"
@@ -266,7 +292,10 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Timeout (seconds)" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-timeout-seconds"
+        style="min-width: 150px"
+      />
       <html:input
         type="number"
         preference="ai.timeout"
@@ -274,7 +303,10 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Items per request" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-items-per-request"
+        style="min-width: 150px"
+      />
       <html:input
         type="number"
         preference="ai.batchSize"
@@ -284,32 +316,38 @@
     <checkbox
       class="refwright-check"
       preference="ai.jsonMode"
-      label="JSON mode"
+      data-l10n-id="pref-label-json-mode"
     />
   </groupbox>
   <groupbox class="refwright-group">
-    <label><html:h2>Tags</html:h2></label>
-    <description class="refwright-pref-desc"
-      >Status tags written by RefWright (fulltext:, retraction:, citation:,
-      refwright:) are never suggested, cleaned or merged.</description
-    >
+    <label><html:h2 data-l10n-id="pref-tags"></html:h2></label>
+    <description
+      class="refwright-pref-desc"
+      data-l10n-id="pref-status-tags-written-by-refwright-fulltex"
+    ></description>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Tagging method" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-tagging-method"
+        style="min-width: 150px"
+      />
       <menulist preference="tag.method"
         ><menupopup
           ><menuitem
             value="free"
-            label="Free: your library, OpenAlex, PubMed, keywords (no AI)" /><menuitem
+            data-l10n-id="pref-label-free-your-library-openalex-pubmed" /><menuitem
             value="ai"
-            label="AI" /></menupopup
+            data-l10n-id="pref-label-ai" /></menupopup
       ></menulist>
     </hbox>
     <checkbox
       preference="tag.src.library"
-      label="Your library (needs enough tagged items)"
+      data-l10n-id="pref-label-your-library-needs-enough-tagged-i"
     />
     <hbox align="center" class="refwright-pref-row">
-      <label value="Minimum tagged items" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-minimum-tagged-items"
+        style="min-width: 150px"
+      />
       <html:input
         type="number"
         preference="tag.minTagged"
@@ -318,27 +356,30 @@
     </hbox>
     <checkbox
       preference="tag.src.openalex"
-      label="OpenAlex keywords (by DOI)"
+      data-l10n-id="pref-label-openalex-keywords-by-doi"
     />
     <checkbox
       preference="tag.src.pubmed"
-      label="PubMed MeSH and author keywords (by DOI)"
+      data-l10n-id="pref-label-pubmed-mesh-and-author-keywords-by"
     />
     <checkbox
       preference="tag.src.crossref"
-      label="Crossref subjects (by DOI)"
+      data-l10n-id="pref-label-crossref-subjects-by-doi"
     />
     <checkbox
       preference="tag.src.keywords"
-      label="Offline keyword extraction when lookups find nothing"
+      data-l10n-id="pref-label-offline-keyword-extraction-when-lo"
     />
     <checkbox
       class="refwright-check"
       preference="tag.review"
-      label="Review before applying"
+      data-l10n-id="pref-label-review-before-applying"
     />
     <hbox align="center" class="refwright-pref-row">
-      <label value="Seed keywords (comma list)" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-seed-keywords-comma-list"
+        style="min-width: 150px"
+      />
       <html:input
         type="text"
         preference="tag.seeds"
@@ -348,10 +389,10 @@
     <checkbox
       class="refwright-check"
       preference="tag.onlySeeds"
-      label="Only allow seed keywords"
+      data-l10n-id="pref-label-only-allow-seed-keywords"
     />
     <hbox align="center" class="refwright-pref-row">
-      <label value="Tag language" style="min-width: 150px" />
+      <label data-l10n-id="pref-value-tag-language" style="min-width: 150px" />
       <html:input
         type="text"
         preference="tag.language"
@@ -359,7 +400,10 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Custom prompt (optional)" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-custom-prompt-optional"
+        style="min-width: 150px"
+      />
       <html:input
         type="text"
         preference="tag.prompt"
@@ -368,7 +412,7 @@
     </hbox>
     <hbox align="center" class="refwright-pref-row">
       <label
-        value="Marker tag (added to every touched item)"
+        data-l10n-id="pref-value-marker-tag-added-to-every-touched"
         style="min-width: 150px"
       />
       <html:input
@@ -380,45 +424,56 @@
     <checkbox
       class="refwright-check"
       preference="tag.automatic"
-      label="Add tags as automatic (gray)"
+      data-l10n-id="pref-label-add-tags-as-automatic-gray"
     />
     <checkbox
       preference="tag.skipTagged"
-      label="Skip items that already have tags"
+      data-l10n-id="pref-label-skip-items-that-already-have-tags"
     />
   </groupbox>
   <groupbox class="refwright-group">
-    <label><html:h2>What the model sees</html:h2></label>
-    <checkbox class="refwright-check" preference="send.title" label="Title" />
+    <label><html:h2 data-l10n-id="pref-what-the-model-sees"></html:h2></label>
+    <checkbox
+      class="refwright-check"
+      preference="send.title"
+      data-l10n-id="pref-label-title"
+    />
     <checkbox
       class="refwright-check"
       preference="send.abstract"
-      label="Abstract"
+      data-l10n-id="pref-label-abstract"
     />
     <checkbox
       class="refwright-check"
       preference="send.authors"
-      label="Authors"
+      data-l10n-id="pref-label-authors"
     />
     <checkbox
       class="refwright-check"
       preference="send.journal"
-      label="Journal"
+      data-l10n-id="pref-label-journal"
     />
-    <checkbox class="refwright-check" preference="send.date" label="Date" />
+    <checkbox
+      class="refwright-check"
+      preference="send.date"
+      data-l10n-id="pref-label-date"
+    />
     <checkbox
       class="refwright-check"
       preference="send.tags"
-      label="Existing tags"
+      data-l10n-id="pref-label-existing-tags"
     />
     <checkbox class="refwright-check" preference="send.doi" label="DOI" />
     <checkbox
       class="refwright-check"
       preference="send.pdfText"
-      label="Extracted PDF text"
+      data-l10n-id="pref-label-extracted-pdf-text"
     />
     <hbox align="center" class="refwright-pref-row">
-      <label value="PDF text characters (0 = all)" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-pdf-text-characters-0-all"
+        style="min-width: 150px"
+      />
       <html:input
         type="number"
         preference="send.pdfChars"
@@ -427,10 +482,13 @@
     </hbox>
     <checkbox
       preference="send.libraryTags"
-      label="Share top library tags so the model reuses them"
+      data-l10n-id="pref-label-share-top-library-tags-so-the-mode"
     />
     <hbox align="center" class="refwright-pref-row">
-      <label value="Library tags to share" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-library-tags-to-share"
+        style="min-width: 150px"
+      />
       <html:input
         type="number"
         preference="send.libraryTagCount"
@@ -439,55 +497,61 @@
     </hbox>
   </groupbox>
   <groupbox class="refwright-group">
-    <label><html:h2>Tag cleanup</html:h2></label>
+    <label><html:h2 data-l10n-id="pref-tag-cleanup"></html:h2></label>
     <checkbox
       class="refwright-check"
       preference="clean.slashes"
-      label="Remove slashes"
+      data-l10n-id="pref-label-remove-slashes"
     />
     <checkbox
       class="refwright-check"
       preference="clean.weird"
-      label="Remove odd characters"
+      data-l10n-id="pref-label-remove-odd-characters"
     />
     <checkbox
       preference="clean.merge"
-      label="Merge duplicates (case, spacing, plurals)"
+      data-l10n-id="pref-label-merge-duplicates-case-spacing-plur"
     />
     <checkbox
       preference="clean.reuse"
-      label="Reuse the spelling of matching library tags"
+      data-l10n-id="pref-label-reuse-the-spelling-of-matching-lib"
     />
     <hbox align="center" class="refwright-pref-row">
-      <label value="Letter case" style="min-width: 150px" />
+      <label data-l10n-id="pref-value-letter-case" style="min-width: 150px" />
       <menulist preference="clean.case"
         ><menupopup
-          ><menuitem value="keep" label="Keep" /><menuitem
+          ><menuitem value="keep" data-l10n-id="pref-label-keep" /><menuitem
             value="lower"
-            label="lowercase" /><menuitem
+            data-l10n-id="pref-label-lowercase" /><menuitem
             value="snake"
             label="snake_case" /><menuitem
             value="kebab"
             label="kebab-case" /><menuitem
             value="title"
-            label="Title Case" /></menupopup
+            data-l10n-id="pref-label-title-case" /></menupopup
       ></menulist>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Word separator" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-word-separator"
+        style="min-width: 150px"
+      />
       <menulist preference="clean.separator"
         ><menupopup
-          ><menuitem value="keep" label="Keep" /><menuitem
+          ><menuitem value="keep" data-l10n-id="pref-label-keep" /><menuitem
             value="space"
-            label="Space" /><menuitem
+            data-l10n-id="pref-label-space" /><menuitem
             value="underscore"
-            label="Underscore" /><menuitem
+            data-l10n-id="pref-label-underscore" /><menuitem
             value="hyphen"
-            label="Hyphen" /></menupopup
+            data-l10n-id="pref-label-hyphen" /></menupopup
       ></menulist>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Max tags per item" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-max-tags-per-item"
+        style="min-width: 150px"
+      />
       <html:input
         type="number"
         preference="clean.maxTags"
@@ -495,7 +559,10 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Max words per tag" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-max-words-per-tag"
+        style="min-width: 150px"
+      />
       <html:input
         type="number"
         preference="clean.maxWords"
@@ -503,7 +570,7 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Max length" style="min-width: 150px" />
+      <label data-l10n-id="pref-value-max-length" style="min-width: 150px" />
       <html:input
         type="number"
         preference="clean.maxLength"
@@ -511,7 +578,7 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Prefix" style="min-width: 150px" />
+      <label data-l10n-id="pref-value-prefix" style="min-width: 150px" />
       <html:input
         type="text"
         preference="clean.prefix"
@@ -519,7 +586,10 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Blacklist (comma list)" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-blacklist-comma-list"
+        style="min-width: 150px"
+      />
       <html:input
         type="text"
         preference="clean.blacklist"
@@ -528,7 +598,7 @@
     </hbox>
     <hbox align="center" class="refwright-pref-row">
       <label
-        value="Replacements (one per line: from -> to)"
+        data-l10n-id="pref-value-replacements-one-per-line-from-to"
         style="min-width: 150px"
       />
       <html:input
@@ -539,27 +609,27 @@
     </hbox>
   </groupbox>
   <groupbox class="refwright-group">
-    <label><html:h2>Collections</html:h2></label>
-    <description class="refwright-pref-desc"
-      >Offline ranking learns from the papers already in each
-      collection.</description
-    >
+    <label><html:h2 data-l10n-id="pref-collections"></html:h2></label>
+    <description
+      class="refwright-pref-desc"
+      data-l10n-id="pref-offline-ranking-learns-from-the-papers-a"
+    ></description>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Ranking" style="min-width: 150px" />
+      <label data-l10n-id="pref-value-ranking" style="min-width: 150px" />
       <menulist preference="route.mode"
         ><menupopup
           ><menuitem
             value="offline"
-            label="Offline (no key, nothing leaves your computer)" /><menuitem
+            data-l10n-id="pref-label-offline-no-key-nothing-leaves-your" /><menuitem
             value="embedding"
-            label="Embedding similarity" /><menuitem
+            data-l10n-id="pref-label-embedding-similarity" /><menuitem
             value="llm"
-            label="LLM zero-shot" /></menupopup
+            data-l10n-id="pref-label-llm-zero-shot" /></menupopup
       ></menulist>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
       <label
-        value="Ignore collections containing (comma list)"
+        data-l10n-id="pref-value-ignore-collections-containing-comm"
         style="min-width: 150px"
       />
       <html:input
@@ -569,7 +639,10 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Minimum confidence % (0 = auto)" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-minimum-confidence-0-auto"
+        style="min-width: 150px"
+      />
       <html:input
         type="number"
         preference="route.minConfidence"
@@ -577,7 +650,10 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <label value="Collections per paper" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-collections-per-paper"
+        style="min-width: 150px"
+      />
       <html:input
         type="number"
         preference="route.perPaper"
@@ -586,102 +662,123 @@
     </hbox>
     <checkbox
       preference="route.removeInbox"
-      label="Remove from the ignored collection (inbox) when filed"
+      data-l10n-id="pref-label-remove-from-the-ignored-collection"
     />
     <hbox
-      ><button id="refwright-clear-embed" label="Clear cached embeddings"
+      ><button
+        id="refwright-clear-embed"
+        data-l10n-id="pref-label-clear-cached-embeddings"
     /></hbox>
   </groupbox>
   <groupbox class="refwright-group">
-    <html:h2>New items</html:h2>
-    <description class="refwright-pref-desc"
-      >Queue items you add, look up their PDFs, and review tag and collection
-      suggestions for all of them in one window (Tools > RefWright > Review New
-      Items). Nothing is tagged or filed until you apply it.</description
-    >
-    <checkbox preference="auto.enabled" label="Queue new items automatically" />
-    <checkbox preference="auto.pdf" label="Look up PDFs for queued items" />
-  </groupbox>
-  <groupbox class="refwright-group">
-    <html:h2>PDF reader</html:h2>
+    <html:h2 data-l10n-id="pref-new-items"></html:h2>
+    <description
+      class="refwright-pref-desc"
+      data-l10n-id="pref-queue-items-you-add-look-up-their-pdfs-a"
+    ></description>
     <checkbox
-      preference="reader.progressBar"
-      label="Show a scroll progress bar above the page"
+      preference="auto.enabled"
+      data-l10n-id="pref-label-queue-new-items-automatically"
+    />
+    <checkbox
+      preference="auto.pdf"
+      data-l10n-id="pref-label-look-up-pdfs-for-queued-items"
     />
   </groupbox>
   <groupbox class="refwright-group">
-    <html:h2>Focused reading</html:h2>
-    <description class="refwright-pref-desc"
-      >Hides the tab bar, the reader toolbar, the reader sidebar and the item
-      pane. Toggle with F11 (Ctrl+Cmd+F on macOS), Tools > RefWright, or the
-      reader's right-click menu.</description
-    >
-    <checkbox preference="focus.shortcut" label="Use the keyboard shortcut" />
-    <checkbox preference="focus.fullscreen" label="Enter fullscreen" />
+    <html:h2 data-l10n-id="pref-pdf-reader"></html:h2>
+    <checkbox
+      preference="reader.progressBar"
+      data-l10n-id="pref-label-show-a-scroll-progress-bar-above-t"
+    />
   </groupbox>
   <groupbox class="refwright-group">
-    <html:h2>Duplicates</html:h2>
-    <description class="refwright-pref-desc"
-      >Checks items you add against Zotero's duplicate finder. Merging moves
-      notes, attachments, tags and collections to the kept item and trashes the
-      others. Smart fill copies fields the kept item lacks from the duplicates.
-      Non-duplicate marks are stored on this computer only; use export and
-      import to move them.</description
-    >
-    <checkbox preference="dup.detect" label="Check new items for duplicates" />
+    <html:h2 data-l10n-id="pref-focused-reading"></html:h2>
+    <description
+      class="refwright-pref-desc"
+      data-l10n-id="pref-hides-the-tab-bar-the-reader-toolbar-the"
+    ></description>
+    <checkbox
+      preference="focus.shortcut"
+      data-l10n-id="pref-label-use-the-keyboard-shortcut"
+    />
+    <checkbox
+      preference="focus.fullscreen"
+      data-l10n-id="pref-label-enter-fullscreen"
+    />
+  </groupbox>
+  <groupbox class="refwright-group">
+    <html:h2 data-l10n-id="pref-duplicates"></html:h2>
+    <description
+      class="refwright-pref-desc"
+      data-l10n-id="pref-checks-items-you-add-against-zotero-s-du"
+    ></description>
+    <checkbox
+      preference="dup.detect"
+      data-l10n-id="pref-label-check-new-items-for-duplicates"
+    />
     <hbox align="center" class="refwright-pref-row">
       <label
-        value="On a duplicate"
+        data-l10n-id="pref-value-on-a-duplicate"
         control="refwright-dup-action"
         style="min-width: 150px"
       />
       <menulist id="refwright-dup-action" preference="dup.action"
         ><menupopup
-          ><menuitem label="Always ask" value="ask" /><menuitem
-            label="Keep new"
+          ><menuitem
+            data-l10n-id="pref-label-always-ask"
+            value="ask" /><menuitem
+            data-l10n-id="pref-label-keep-new"
             value="keepNew" /><menuitem
-            label="Keep old"
+            data-l10n-id="pref-label-keep-old"
             value="keepOld" /><menuitem
-            label="Keep all"
+            data-l10n-id="pref-label-keep-all"
             value="keepAll" /></menupopup
       ></menulist>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
       <label
-        value="Item to keep"
+        data-l10n-id="pref-value-item-to-keep"
         control="refwright-dup-master"
         style="min-width: 150px"
       />
       <menulist id="refwright-dup-master" preference="dup.master"
         ><menupopup
-          ><menuitem label="Earliest added" value="oldest" /><menuitem
-            label="Latest added"
+          ><menuitem
+            data-l10n-id="pref-label-earliest-added"
+            value="oldest" /><menuitem
+            data-l10n-id="pref-label-latest-added"
             value="newest" /><menuitem
-            label="Most recently modified"
+            data-l10n-id="pref-label-most-recently-modified"
             value="modified" /><menuitem
-            label="Most complete"
+            data-l10n-id="pref-label-most-complete"
             value="complete" /></menupopup
       ></menulist>
     </hbox>
     <checkbox
       preference="dup.smartFill"
-      label="Smart fill missing fields when merging"
+      data-l10n-id="pref-label-smart-fill-missing-fields-when-mer"
     />
     <hbox>
-      <button id="refwright-dup-export" label="Export non-duplicates…" />
-      <button id="refwright-dup-import" label="Import non-duplicates…" />
+      <button
+        id="refwright-dup-export"
+        data-l10n-id="pref-label-export-non-duplicates"
+      />
+      <button
+        id="refwright-dup-import"
+        data-l10n-id="pref-label-import-non-duplicates"
+      />
     </hbox>
   </groupbox>
   <groupbox class="refwright-group">
-    <html:h2>Related items</html:h2>
-    <description class="refwright-pref-desc"
-      >Offline compares title, abstract and tags and needs no key. Embeddings
-      use the embedding provider chosen under AI and fall back to offline if the
-      provider fails.</description
-    >
+    <html:h2 data-l10n-id="pref-related-items"></html:h2>
+    <description
+      class="refwright-pref-desc"
+      data-l10n-id="pref-offline-compares-title-abstract-and-tags"
+    ></description>
     <hbox align="center" class="refwright-pref-row">
       <label
-        value="Similarity"
+        data-l10n-id="pref-value-similarity"
         control="refwright-related-mode"
         style="min-width: 150px"
       />
@@ -689,16 +786,19 @@
         ><menupopup
           ><menuitem
             value="offline"
-            label="Offline (no key, nothing leaves your computer)" /><menuitem
+            data-l10n-id="pref-label-offline-no-key-nothing-leaves-your" /><menuitem
             value="embedding"
-            label="Embeddings" /></menupopup
+            data-l10n-id="pref-label-embeddings" /></menupopup
       ></menulist>
     </hbox>
   </groupbox>
   <groupbox class="refwright-group">
-    <label><html:h2>Tag Manager</html:h2></label>
+    <label><html:h2 data-l10n-id="pref-tag-manager"></html:h2></label>
     <hbox align="center" class="refwright-pref-row">
-      <label value="AI scan: tags per request" style="min-width: 150px" />
+      <label
+        data-l10n-id="pref-value-ai-scan-tags-per-request"
+        style="min-width: 150px"
+      />
       <html:input
         type="number"
         preference="tm.perRequest"
@@ -706,9 +806,11 @@
       ></html:input>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <html:label for="refwright-tm-minuses" style="min-width: 150px"
-        >AI scan: only tags used at least</html:label
-      >
+      <html:label
+        for="refwright-tm-minuses"
+        style="min-width: 150px"
+        data-l10n-id="pref-ai-scan-only-tags-used-at-least"
+      ></html:label>
       <html:input
         id="refwright-tm-minuses"
         type="number"
@@ -716,12 +818,14 @@
         preference="tm.minUses"
         style="width: 90px"
       ></html:input>
-      <description>times (raise to cut tokens)</description>
+      <description data-l10n-id="pref-times-raise-to-cut-tokens"></description>
     </hbox>
     <hbox align="center" class="refwright-pref-row">
-      <html:label for="refwright-tm-requests" style="min-width: 150px"
-        >AI scan: requests per scan</html:label
-      >
+      <html:label
+        for="refwright-tm-requests"
+        style="min-width: 150px"
+        data-l10n-id="pref-ai-scan-requests-per-scan"
+      ></html:label>
       <html:input
         id="refwright-tm-requests"
         type="number"
@@ -731,19 +835,19 @@
     </hbox>
   </groupbox>
   <groupbox class="refwright-group">
-    <label><html:h2>Local write-back API</html:h2></label>
-    <description class="refwright-pref-desc"
-      >Needs Zotero > Settings > Advanced > “Allow other applications on this
-      computer to communicate with Zotero”. Only refwright:, fulltext:,
-      retraction:, citation:, GRADE:, RoB2:, ROBINS-I: and Quality: tags are
-      accepted.</description
-    >
+    <label><html:h2 data-l10n-id="pref-local-write-back-api"></html:h2></label>
+    <description
+      class="refwright-pref-desc"
+      data-l10n-id="pref-needs-zotero-settings-advanced-allow-oth"
+    ></description>
     <checkbox
       preference="writeBackEnabled"
-      label="Let other programs on this computer add or remove tags"
+      data-l10n-id="pref-label-let-other-programs-on-this-compute"
     />
     <hbox align="center" class="refwright-pref-row"
-      ><label value="Token" style="min-width: 150px" /><html:input
+      ><label
+        data-l10n-id="pref-value-token"
+        style="min-width: 150px" /><html:input
         id="refwright-wb-token"
         type="password"
         readonly="readonly"
@@ -751,9 +855,13 @@
       ></html:input
     ></hbox>
     <hbox
-      ><button id="refwright-wb-gen" label="Generate" /><button
+      ><button
+        id="refwright-wb-gen"
+        data-l10n-id="pref-label-generate" /><button
         id="refwright-wb-copy"
-        label="Copy" /><button id="refwright-wb-test" label="Test" /><label
+        data-l10n-id="pref-label-copy" /><button
+        id="refwright-wb-test"
+        data-l10n-id="pref-label-test" /><label
         id="refwright-wb-result"
         class="refwright-pref-desc"
     /></hbox>

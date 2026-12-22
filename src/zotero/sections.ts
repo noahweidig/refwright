@@ -1,3 +1,4 @@
+import { sourceName } from "./names";
 import { STATUS_TAGS as T, isReserved } from "../core/tags";
 import { learnFromEdit } from "../core/learning";
 import { getLocaleID, getString } from "../utils/locale";
@@ -72,16 +73,16 @@ function chip(
     c.addEventListener("keydown", (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        go();
+        void go();
       }
     });
   }
   if (o.onRemove) {
     const x = el(doc, "button", "refwright-x", "×");
-    x.title = "Reject";
+    x.title = getString("lbl-reject");
     x.addEventListener("click", (e) => {
       e.stopPropagation();
-      guard(o.onRemove!)();
+      void guard(o.onRemove!)();
     });
     c.append(x);
   }
@@ -288,7 +289,7 @@ function drawTags(body: HTMLElement, item: Zotero.Item) {
       area.append(
         chip(doc, t.tag, {
           plus: true,
-          title: t.source,
+          title: sourceName(t.source),
           onClick: async () => {
             await addTag(item, t.tag);
             st.list = st.list!.filter((x) => x !== t);
@@ -472,12 +473,7 @@ function drawColl(body: HTMLElement, item: Zotero.Item) {
         doc,
         "div",
         "title",
-        getString("route-filed", { args: { count: mine.length } })
-          .replace(/^Filed /, "In ")
-          .replace(
-            / items?$/,
-            mine.length === 1 ? " collection" : " collections",
-          ),
+        getString("coll-in-count", { args: { count: mine.length } }),
       ),
       el(
         doc,

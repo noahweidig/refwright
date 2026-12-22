@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "Home": "Inicio",
+    "Getting started": "Primeros pasos",
+    "Guides": "Guías",
+    "PDFs": "PDF",
+    "Retractions and citations": "Retractaciones y citas",
+    "Tags": "Etiquetas",
+    "Tag Manager": "Gestor de etiquetas",
+    "Collections": "Colecciones",
+    "New items": "Elementos nuevos",
+    "Duplicates": "Duplicados",
+    "Near-duplicate items": "Elementos casi duplicados",
+    "Library health": "Estado de la biblioteca",
+    "Preprint upgrade": "Actualización de preprints",
+    "Reading queue": "Cola de lectura",
+    "Code and data links": "Enlaces de código y datos",
+    "Bookmarks": "Marcadores",
+    "Focused reading": "Lectura concentrada",
+    "Summaries and related items": "Resúmenes y elementos relacionados",
+    "Reference": "Referencia",
+    "Settings": "Ajustes",
+    "AI providers": "Proveedores de IA",
+    "Write-back API": "API de escritura",
+    "Privacy": "Privacidad",
+    "Topics": "Temas",
+    "Changelog": "Historial de cambios"
+  },
+  "tags": {
+    "Find": "Buscar",
+    "Open access": "Acceso abierto",
+    "Integrity": "Integridad",
+    "Organize": "Organizar",
+    "Offline": "Sin conexión",
+    "AI": "IA",
+    "Bulk edit": "Edición masiva",
+    "Library cleanup": "Limpieza de biblioteca",
+    "Reading": "Lectura",
+    "Automation": "Automatización",
+    "Setup": "Configuración",
+    "Privacy": "Privacidad"
+  }
+}

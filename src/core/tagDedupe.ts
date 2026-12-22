@@ -88,7 +88,7 @@ function sameWords(tags: TagCount[], g: Groups) {
   for (const t of tags) {
     const ws = words(t.name);
     if (ws.length < 2) continue;
-    const k = [...ws].sort().join(" ");
+    const k = [...ws].sort((a, b) => a.localeCompare(b)).join(" ");
     const hit = byOrder.get(k);
     if (hit && tagKey(hit) !== tagKey(t.name))
       g.union(t.name, hit, "word order");

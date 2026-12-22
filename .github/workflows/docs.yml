@@ -3,7 +3,12 @@ name: Docs
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "zensical.toml", "overrides/**"]
+    paths:
+      - "docs/**"
+      - "docs-i18n/**"
+      - "overrides/**"
+      - "scripts/build-docs.py"
+      - "zensical.toml"
   workflow_dispatch:
 
 permissions:
@@ -21,7 +26,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install zensical && zensical build --clean
+      - run: |
+          pip install --only-binary :all: zensical==0.1.7
+          python scripts/build-docs.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

@@ -116,7 +116,7 @@ async function onShutdown() {
 }
 
 async function onPrefsEvent(type: string, data: { [key: string]: any }) {
-  if (type === "load") registerPrefsScripts(data.window);
+  if (type === "load") await registerPrefsScripts(data.window);
 }
 
 export default {

@@ -15,7 +15,7 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GitHub_TOKEN }}
     steps:
       - name: Setup JS
-        uses: zotero-plugin-dev/workflows/setup-js@main
+        uses: zotero-plugin-dev/workflows/setup-js@8a3af24deb82e32c79135302f46e74c9cdf95d9c # main
       - name: Run Lint
         run: npm run lint:check
       - name: Unit tests
@@ -27,7 +27,7 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GitHub_TOKEN }}
     steps:
       - name: Setup JS
-        uses: zotero-plugin-dev/workflows/setup-js@main
+        uses: zotero-plugin-dev/workflows/setup-js@8a3af24deb82e32c79135302f46e74c9cdf95d9c # main
       - name: Run Build
         run: npm run build
       - name: Upload build result
@@ -42,5 +42,5 @@ jobs:
       - build
     steps:
       - name: Setup JS
-        uses: zotero-plugin-dev/workflows/setup-js@main
+        uses: zotero-plugin-dev/workflows/setup-js@8a3af24deb82e32c79135302f46e74c9cdf95d9c # main
       - run: npm run test
