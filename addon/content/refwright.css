@@ -812,3 +812,9 @@
 :root[refwright-focus] #zotero-title-bar {
   display: none !important;
 }
+
+/* column header icon: same grey as Zotero's paperclip */
+.virtualized-table-header .icon-bg[style*="refwright"] {
+  -moz-context-properties: fill, fill-opacity;
+  fill: var(--fill-secondary);
+}
