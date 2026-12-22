@@ -1,4 +1,5 @@
 import { onReaderReady, toggleFocus } from "./focus";
+import { addProgressBar, removeProgressBars } from "./progress";
 import {
   Bookmark,
   BOOKMARK_TAG,
@@ -252,7 +253,10 @@ const onToolbar: _ZoteroTypes.Reader.EventHandler<"renderToolbar"> = ({
 }) => {
   ztoolkit.log("bookmark: renderToolbar", reader.type, reader.itemID);
   onReaderReady(reader, doc);
-  if (maybePdf(reader)) append(button(doc, reader));
+  if (maybePdf(reader)) {
+    append(button(doc, reader));
+    addProgressBar(reader, doc);
+  }
 };
 const onViewMenu: _ZoteroTypes.Reader.EventHandler<"createViewContextMenu"> = ({
   reader,
@@ -289,4 +293,5 @@ export function registerReaderHooks() {
 export function unregisterReaderHooks() {
   Zotero.Reader.unregisterEventListener("renderToolbar", onToolbar);
   Zotero.Reader.unregisterEventListener("createViewContextMenu", onViewMenu);
+  removeProgressBars();
 }
