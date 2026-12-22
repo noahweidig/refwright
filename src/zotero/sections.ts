@@ -72,7 +72,7 @@ function chip(
     c.addEventListener("keydown", (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        go();
+        void go();
       }
     });
   }
@@ -81,7 +81,7 @@ function chip(
     x.title = "Reject";
     x.addEventListener("click", (e) => {
       e.stopPropagation();
-      guard(o.onRemove!)();
+      void guard(o.onRemove!)();
     });
     c.append(x);
   }

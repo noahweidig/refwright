@@ -299,7 +299,7 @@ async function doPdf(
   }
   if (preview)
     return {
-      status: out.status === "missing" ? "warn" : "warn",
+      status: "warn",
       text: getString("status-pdf-missing") + note,
     };
   if (out.status === "check-needed") {

@@ -46,7 +46,10 @@ export function learnFromEdit(
     const k = tagKey(t);
     next.removed[k] = (next.removed[k] ?? 0) + 1;
     if (!pool.length) continue;
-    const best = pool.reduce((m, c) => (related(t, c) > related(t, m) ? c : m));
+    const best = pool.reduce(
+      (m, c) => (related(t, c) > related(t, m) ? c : m),
+      pool[0],
+    );
     if (removed.length === 1 || related(t, best) > 0) {
       const cur = next.swaps[k];
       next.swaps[k] =

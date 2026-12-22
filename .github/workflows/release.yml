@@ -23,7 +23,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-    uses: zotero-plugin-dev/workflows/.github/workflows/release-plugin.yml@main
+    uses: zotero-plugin-dev/workflows/.github/workflows/release-plugin.yml@8a3af24deb82e32c79135302f46e74c9cdf95d9c # main
     # You can customize any of the inputs here.
     # If you omit an input, its default value will be used.
     with:
@@ -39,7 +39,7 @@ jobs:
       contents: write
     steps:
       - name: Setup JS
-        uses: zotero-plugin-dev/workflows/setup-js@main
+        uses: zotero-plugin-dev/workflows/setup-js@8a3af24deb82e32c79135302f46e74c9cdf95d9c # main
         with:
           fetch-all: true
       - name: Skip if this version is already released

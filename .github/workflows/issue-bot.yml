@@ -17,4 +17,4 @@ permissions:
 
 jobs:
   issue-bot:
-    uses: zotero-plugin-dev/workflows/.github/workflows/issue-bot.yml@main
+    uses: zotero-plugin-dev/workflows/.github/workflows/issue-bot.yml@8a3af24deb82e32c79135302f46e74c9cdf95d9c # main
