@@ -121,5 +121,6 @@ pref("dup.detect", true);
 pref("dup.action", "ask");
 pref("dup.master", "oldest");
 pref("dup.smartFill", true);
+pref("reader.progressBar", true);
 pref("focus.shortcut", true);
 pref("focus.fullscreen", true);

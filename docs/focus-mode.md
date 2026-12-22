@@ -14,3 +14,7 @@ Hides the tab bar, the reader's annotation toolbar, the reader sidebar and the i
 - **Settings > Focused reading:** turn off the shortcut, or keep the window out of fullscreen.
 
 Readers opened while focused mode is on are hidden the same way.
+
+## Progress bar
+
+A blue bar across the top of the PDF shows how far you have scrolled, in the normal view, Zotero's Reading Mode and focused mode. Turn it off in **Settings > PDF reader**.
