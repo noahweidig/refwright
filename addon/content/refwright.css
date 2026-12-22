@@ -760,6 +760,14 @@
   background-image: url("chrome://zotero/skin/16/universal/tick.svg");
   fill: var(--accent-green);
 }
+/* stretch to the row height, or an empty cell has nothing to click */
+.refwright-pick {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
 /* the focused selection is accent blue: go white there, as Zotero's own icons do */
 .virtualized-table:focus-within .row.selected .refwright-read,
 .drag-image-container .row.selected .refwright-read {
