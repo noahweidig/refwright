@@ -138,6 +138,48 @@ export async function registerOaColumn() {
   });
 }
 
+const READ_CHOICES = [
+  ["unread", "unread"],
+  ["reading", "reading"],
+  ["done", "done"],
+  ["clear", ""],
+] as const;
+
+/** Left-click on a reading status cell picks a status, without selecting the row. */
+function pickOnClick(cell: HTMLElement, index: number, data: string) {
+  const win = cell.ownerDocument!.defaultView as any;
+  const item: Zotero.Item | undefined =
+    win?.ZoteroPane?.itemsView?.getRow(index)?.ref;
+  if (!item?.isRegularItem()) return;
+  cell.classList.add("refwright-pick");
+  for (const type of ["mousedown", "mouseup", "click", "dblclick"])
+    cell.addEventListener(type, (e: any) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (type !== "click") return;
+      const doc = cell.ownerDocument as any;
+      const popup = doc.createXULElement("menupopup");
+      // like the context menu, a click inside the selection applies to all of it
+      const selected: Zotero.Item[] = A.selected();
+      const targets = selected.some((i) => i.id === item.id)
+        ? selected
+        : [item];
+      for (const [id, status] of READ_CHOICES) {
+        const m = doc.createXULElement("menuitem");
+        m.dataset.l10nId = getLocaleID(`menu-read-${id}` as any);
+        m.setAttribute("type", "radio");
+        if (status && statusFromSortKey(data) === status)
+          m.setAttribute("checked", "true");
+        m.addEventListener("command", () => setReadStatus(targets, status));
+        popup.append(m);
+      }
+      popup.addEventListener("popuphidden", () => popup.remove());
+      doc.documentElement.append(popup);
+      popup.openPopupAtScreen(e.screenX, e.screenY, true);
+    });
+}
+
 export async function registerQueueColumns() {
   if (!getPref("ui.column")) return;
   const reg = (
@@ -161,10 +203,11 @@ export async function registerQueueColumns() {
       ...(dataKey === "refwright-read" && {
         iconPath: "chrome://zotero/skin/16/universal/book.svg",
       }),
-      renderCell: (_i, data, column, _first, doc) => {
+      renderCell: (index, data, column, _first, doc) => {
         const span = doc.createElement("span");
         span.className = `cell ${column.className} ${extra}`;
         if (data) paint(span, data, doc);
+        if (dataKey === "refwright-read") pickOnClick(span, index, data);
         return span;
       },
     });
@@ -212,14 +255,7 @@ export async function registerQueueColumns() {
 
 /* ---------- menus ---------- */
 const readMenu = (items: () => Zotero.Item[]) =>
-  (
-    [
-      ["unread", "unread"],
-      ["reading", "reading"],
-      ["done", "done"],
-      ["clear", ""],
-    ] as const
-  ).map(([id, status]) => ({
+  READ_CHOICES.map(([id, status]) => ({
     menuType: "menuitem" as const,
     l10nID: getLocaleID(`menu-read-${id}` as any),
     onCommand: () => setReadStatus(items(), status),
