@@ -112,6 +112,7 @@ describe("ui", function () {
       item = new Zotero.Item("journalArticle");
       item.setField("title", "RefWright contrast probe");
       item.addTag("refwright:read:unread");
+      item.addTag("fulltext:check-needed");
       await item.saveTx();
       const columns = win().ZoteroPane.itemsView.tree._columns;
       for (const key of ["refwright-read", "refwright"]) {

@@ -23,7 +23,7 @@ Download the `.xpi` from the latest release, then in Zotero: **Tools > Plugins >
 | Item right-click > RefWright  | PDF, retraction, citation, tag, summary and collection actions  |
 | Collection right-click        | Suggest tags for the whole collection                           |
 | Tools > RefWright             | Tagged-batch runs, Tag Manager, citation counts, CSV export, audit log, settings |
-| Item list column `RefWright`  | `PDF`, `No PDF`, `Check`, `⚠ Retracted` (sortable)              |
+| Item list column `RefWright`  | minus icon for no PDF, `Check`, `⚠ Retracted` (sortable)        |
 | Item list column `Cited`      | OpenAlex citation count (sortable)                              |
 | Item pane sections            | PDFs, tags, related (AI) and collections, with per-item buttons |
 
