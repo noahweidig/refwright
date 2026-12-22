@@ -76,12 +76,16 @@ export async function registerColumn() {
         Object.entries({
           [getString("column-retracted")]: "bad",
           [getString("column-check")]: "warn",
-          [getString("column-pdf")]: "ok",
-          [getString("column-no-pdf")]: "ok",
         }).find(([k]) => k === data)?.[1] ?? "";
       const span = doc.createElement("span");
       span.className = `cell ${column.className}`;
-      if (data) {
+      // the paperclip column already shows that a PDF exists
+      if (data === getString("column-no-pdf")) {
+        const i = doc.createElement("span");
+        i.className = "refwright-nopdf";
+        i.title = data;
+        span.append(i);
+      } else if (data && data !== getString("column-pdf")) {
         const inner = doc.createElement("span");
         inner.className = `refwright-cell ${f}`;
         inner.textContent = data;
@@ -153,6 +157,10 @@ export async function registerQueueColumns() {
       label,
       width,
       dataProvider,
+      // the column is narrow, so head it with an icon instead of clipped text
+      ...(dataKey === "refwright-read" && {
+        iconPath: "chrome://zotero/skin/16/universal/book.svg",
+      }),
       renderCell: (_i, data, column, _first, doc) => {
         const span = doc.createElement("span");
         span.className = `cell ${column.className} ${extra}`;

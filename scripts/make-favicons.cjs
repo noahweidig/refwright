@@ -17,7 +17,7 @@ const NAME = "RefWright";
 const DESC =
   "Find PDFs, check retractions and citations, tag, and file papers in Zotero.";
 
-// the plugin icon's paths (16 x 16 grid)
+// the plugin icon's paths (20 x 20 grid)
 const PATHS = [
   ...fs
     .readFileSync(
@@ -27,7 +27,9 @@ const PATHS = [
     .matchAll(/ d="([^"]+)"/g),
 ].map((m) => m[1]);
 const glyph = (fill) =>
-  PATHS.map((d) => `<path fill="${fill}" d="${d}"/>`).join("");
+  PATHS.map((d) => `<path fill="${fill}" fill-rule="evenodd" d="${d}"/>`).join(
+    "",
+  );
 
 // a square tile in the brand blue with the white glyph at `scale` of the tile
 const tile = ({ radius, scale, size = 24 }) => {
@@ -36,7 +38,7 @@ const tile = ({ radius, scale, size = 24 }) => {
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">` +
     `<rect width="24" height="24" rx="${radius}" fill="${BLUE}"/>` +
-    `<g transform="translate(${offset} ${offset}) scale(${g / 16})">${glyph("#FFFFFF")}</g></svg>\n`
+    `<g transform="translate(${offset} ${offset}) scale(${g / 20})">${glyph("#FFFFFF")}</g></svg>\n`
   );
 };
 const write = (name, data) => fs.writeFileSync(path.join(out, name), data);
@@ -46,7 +48,7 @@ const main = async () => {
   // single colour mask for Safari pinned tabs
   write(
     "safari-pinned-tab.svg",
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">${glyph("#000")}</svg>\n`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">${glyph("#000")}</svg>\n`,
   );
 
   // name, pixel size, tile options, transparent corners
@@ -84,7 +86,7 @@ const main = async () => {
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.setContent(
     `<body style="margin:0;width:1200px;height:630px;box-sizing:border-box;padding:84px 96px;background:${BLUE};color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column;justify-content:center;gap:28px">` +
-      `<svg width="120" height="120" viewBox="0 0 16 16">${glyph("#fff")}</svg>` +
+      `<svg width="120" height="120" viewBox="0 0 20 20">${glyph("#fff")}</svg>` +
       `<div style="font-size:112px;font-weight:800;letter-spacing:-0.03em;line-height:1">${NAME}</div>` +
       `<div style="font-size:40px;line-height:1.3;max-width:900px;opacity:.92">${DESC}</div></body>`,
   );
