@@ -813,8 +813,8 @@
   display: none !important;
 }
 
-/* column header icon: same grey as Zotero's paperclip */
-.virtualized-table-header .icon-bg[style*="refwright"] {
+/* column header icons: same grey as Zotero's paperclip */
+.virtualized-table-header .cell[class*="refwright"] .icon-bg {
   -moz-context-properties: fill, fill-opacity;
   fill: var(--fill-secondary);
 }

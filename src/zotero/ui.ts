@@ -153,6 +153,10 @@ export async function registerQueueColumns() {
       label,
       width,
       dataProvider,
+      // the column is narrow, so head it with an icon instead of clipped text
+      ...(dataKey === "refwright-read" && {
+        iconPath: "chrome://zotero/skin/16/universal/book.svg",
+      }),
       renderCell: (_i, data, column, _first, doc) => {
         const span = doc.createElement("span");
         span.className = `cell ${column.className} ${extra}`;
