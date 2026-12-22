@@ -1,6 +1,24 @@
 /** Blue scroll progress bar across the top of the PDF. Lives in the PDF view, so focused mode and Reading Mode keep it. */
 const ID = "refwright-progress";
 const cleanups = new Set<() => void>();
+const scanning = new WeakSet<Window>();
+
+/** Runs fn once: when the window closes, or when the plugin shuts down. */
+function onDispose(win: Window, fn: () => void) {
+  const dispose = () => {
+    cleanups.delete(dispose);
+    try {
+      win.removeEventListener("unload", dispose);
+      fn();
+    } catch {
+      /* reader closed */
+    }
+  };
+  cleanups.add(dispose);
+  win.addEventListener("unload", dispose);
+}
+
+export const progressCleanupCount = () => cleanups.size;
 
 const pdfDoc = (reader: any, key: string): Document | undefined => {
   try {
@@ -30,7 +48,7 @@ function mount(doc: Document) {
   const timer = win.setInterval(update, 500);
   doc.addEventListener("scroll", update, true);
   update();
-  cleanups.add(() => {
+  onDispose(win, () => {
     win.clearInterval(timer);
     doc.removeEventListener("scroll", update, true);
     bar.remove();
@@ -40,7 +58,8 @@ function mount(doc: Document) {
 /** The PDF view is created after the toolbar renders, and split view can add a second one later. */
 export function addProgressBar(reader: any, doc: Document) {
   const rwin = doc.defaultView;
-  if (!rwin) return;
+  if (!rwin || scanning.has(rwin)) return;
+  scanning.add(rwin);
   const scan = () => {
     for (const key of [
       "_primaryView",
@@ -57,17 +76,10 @@ export function addProgressBar(reader: any, doc: Document) {
     }
   };
   const timer = rwin.setInterval(scan, 500);
-  cleanups.add(() => rwin.clearInterval(timer));
+  onDispose(rwin, () => rwin.clearInterval(timer));
   scan();
 }
 
 export function removeProgressBars() {
-  for (const fn of cleanups) {
-    try {
-      fn();
-    } catch {
-      /* reader closed */
-    }
-  }
-  cleanups.clear();
+  for (const dispose of [...cleanups]) dispose();
 }

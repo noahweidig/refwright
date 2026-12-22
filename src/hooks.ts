@@ -21,6 +21,7 @@ import {
   patchDuplicates,
   unpatchDuplicates,
 } from "./zotero/dupes";
+import { progressCleanupCount } from "./zotero/progress";
 import { attachFocus, detachFocus } from "./zotero/focus";
 import {
   invalidateQueue,
@@ -49,6 +50,8 @@ async function onStartup() {
   void loadTextStats();
   registerSections();
   registerReaderHooks();
+  // read by the in-Zotero tests to catch leaks
+  addon.api = { progressCleanupCount };
   registerReadingHook();
   notifierID = Zotero.Notifier.registerObserver(
     {
