@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.7
+
+- Click a Reading status cell to mark an item unread, reading, done or clear it.
+
 ## 0.9.6
 
 - New RefWright icon: Zotero's wrench and screwdriver.

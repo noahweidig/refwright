@@ -167,7 +167,7 @@ function pickOnClick(cell: HTMLElement, index: number, data: string) {
         : [item];
       for (const [id, status] of READ_CHOICES) {
         const m = doc.createXULElement("menuitem");
-        m.setAttribute("data-l10n-id", getLocaleID(`menu-read-${id}` as any));
+        m.dataset.l10nId = getLocaleID(`menu-read-${id}` as any);
         m.setAttribute("type", "radio");
         if (status && statusFromSortKey(data) === status)
           m.setAttribute("checked", "true");
