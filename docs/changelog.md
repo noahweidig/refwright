@@ -4,6 +4,10 @@ icon: lucide/history
 
 # Changelog
 
+## 0.9.4
+
+- Version bump only.
+
 ## 0.9.3
 
 - RefWright column text turns white on a selected row.
