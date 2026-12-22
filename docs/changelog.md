@@ -4,6 +4,12 @@ icon: lucide/history
 
 # Changelog
 
+## 0.9.6
+
+- New RefWright icon: Zotero's wrench and screwdriver.
+- Reading status column is headed by a book icon.
+- A missing PDF shows as a red minus icon; items with a PDF leave the RefWright column blank.
+
 ## 0.9.5
 
 - New setting under PDF reader to turn the scroll progress bar off.
