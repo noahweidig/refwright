@@ -1,0 +1,43 @@
+{
+  "nav": {
+    "Home": "首页",
+    "Getting started": "入门",
+    "Guides": "指南",
+    "PDFs": "PDF",
+    "Retractions and citations": "撤稿与引文",
+    "Tags": "标签",
+    "Tag Manager": "标签管理器",
+    "Collections": "分类",
+    "New items": "新条目",
+    "Duplicates": "重复条目",
+    "Near-duplicate items": "近似重复条目",
+    "Library health": "文库健康检查",
+    "Preprint upgrade": "预印本升级",
+    "Reading queue": "阅读队列",
+    "Code and data links": "代码和数据链接",
+    "Bookmarks": "书签",
+    "Focused reading": "专注阅读",
+    "Summaries and related items": "总结与相关条目",
+    "Reference": "参考",
+    "Settings": "设置",
+    "AI providers": "AI 服务商",
+    "Write-back API": "回写 API",
+    "Privacy": "隐私",
+    "Topics": "主题",
+    "Changelog": "更新日志"
+  },
+  "tags": {
+    "Find": "查找",
+    "Open access": "开放获取",
+    "Integrity": "完整性",
+    "Organize": "整理",
+    "Offline": "离线",
+    "AI": "人工智能",
+    "Bulk edit": "批量编辑",
+    "Library cleanup": "文库清理",
+    "Reading": "阅读",
+    "Automation": "自动化",
+    "Setup": "配置",
+    "Privacy": "隐私保护"
+  }
+}
