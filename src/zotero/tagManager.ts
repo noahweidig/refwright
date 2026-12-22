@@ -1,3 +1,4 @@
+import { getString } from "../utils/locale";
 import {
   findDuplicates,
   findDuplicatesAsync,
@@ -122,8 +123,7 @@ export async function scanSimilar(
   tags: TagCount[],
   signal: AbortSignal,
 ): Promise<DupGroup[]> {
-  if (!aiReady())
-    throw new Error("Add an API key and model in RefWright settings > AI");
+  if (!aiReady()) throw new Error(getString("ai-need-key"));
   const { send, expand } = candidates(tags);
   const per = Math.max(20, Number(g("tm.perRequest")) || 150);
   const reqs = Math.max(1, Number(g("tm.requests")) || 3);

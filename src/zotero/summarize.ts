@@ -1,3 +1,4 @@
+import { getString } from "../utils/locale";
 import { chat } from "./ai";
 import { pdfText } from "./tagging";
 import { fieldsOf, regularItems } from "./library";
@@ -59,7 +60,7 @@ async function summarizeOne(
   note.setNote(
     summaryNoteHtml(
       summary,
-      abstract ? "Summarized from the abstract" : "Summarized from PDF text",
+      getString(abstract ? "summary-from-abstract" : "summary-from-pdf"),
     ),
   );
   await note.saveTx();

@@ -170,14 +170,19 @@ for (const j of uiJs)
 const ftlFiles = files.filter((f) => f.endsWith(".ftl"));
 const ids = new Set();
 const dup = new Set();
+const seen = new Set();
 for (const f of ftlFiles) {
   const base = f.split("/").pop();
   check(base.startsWith(`${ref}-`), `ftl prefixed: ${base}`);
+  const locale = f.split("/").at(-2);
   for (const line of read(f).split("\n")) {
     const m = line.match(/^([a-zA-Z][\w-]*)\s*=/);
     if (m) {
-      if (ids.has(m[1])) dup.add(m[1]);
-      ids.add(m[1]);
+      // ids repeat across locales, never within one
+      const key = `${locale}:${m[1]}`;
+      if (seen.has(key)) dup.add(key);
+      seen.add(key);
+      if (locale === "en-US") ids.add(m[1]);
     }
   }
 }

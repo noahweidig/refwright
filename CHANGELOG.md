@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.8
+
+- Spanish, French and Simplified Chinese.
+- Settings and column names follow the Zotero language.
+- Fixed the bugs and workflow findings SonarCloud reported.
+
 ## 0.9.7
 
 - Click a Reading status cell to mark an item unread, reading, done or clear it.

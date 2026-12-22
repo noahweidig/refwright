@@ -1,3 +1,4 @@
+import { getString } from "../utils/locale";
 import { Cluster, clusterDocs } from "../core/cluster";
 import { aiReady, chatParsed } from "./ai";
 import {
@@ -119,8 +120,7 @@ export async function suggestClusters(
 ): Promise<Suggested> {
   const groups = await offlineClusters(libraryID);
   if (!ai || !groups.length) return { items: groups };
-  if (!aiReady())
-    throw new Error("Add an API key and model in RefWright settings > AI");
+  if (!aiReady()) throw new Error(getString("ai-need-key"));
   try {
     return { items: await nameWithAi(groups, libraryID, signal) };
   } catch (e: any) {

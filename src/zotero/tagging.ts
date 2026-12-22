@@ -1,3 +1,4 @@
+import { getString } from "../utils/locale";
 import {
   cleanTags,
   CleanOptions,
@@ -221,8 +222,7 @@ export async function suggestTags(
     return out.filter(Boolean);
   }
 
-  if (!aiReady())
-    throw new Error("Add an API key and model in RefWright settings > AI");
+  if (!aiReady()) throw new Error(getString("ai-need-key"));
   const batch = Math.max(1, Number(g("ai.batchSize")) || 5);
   const groups: Zotero.Item[][] = [];
   for (let i = 0; i < items.length; i += batch)

@@ -101,7 +101,7 @@ export async function registerCitedColumn() {
   await Zotero.ItemTreeManager.registerColumns({
     pluginID: pluginID(),
     dataKey: "refwright-cited",
-    label: "Cited",
+    label: getString("col-cited"),
     flex: 0,
     width: "60",
     staticWidth: false,
@@ -217,7 +217,7 @@ export async function registerQueueColumns() {
     };
   await reg(
     "refwright-read",
-    "Reading status",
+    getString("col-reading-status"),
     "38",
     (item) => statusSortKey(readStatus(item)),
     (cell, data, doc) => {
@@ -231,7 +231,7 @@ export async function registerQueueColumns() {
   );
   await reg(
     "refwright-time",
-    "Read time",
+    getString("col-read-time"),
     "70",
     (item) => {
       const m = minutesOf(item);
@@ -242,7 +242,7 @@ export async function registerQueueColumns() {
   );
   await reg(
     "refwright-next",
-    "Relevance",
+    getString("col-relevance"),
     "64",
     (item) => {
       const r = relevanceOf(item);
