@@ -4,7 +4,7 @@ const ATTR = "refwright-focus";
 const STYLE_ID = "refwright-focus-style";
 const READER_CSS = `
 :root[${ATTR}] .toolbar, :root[${ATTR}] #reader-ui > .toolbar { display: none !important; }
-:root[${ATTR}] .split-view { top: 0 !important; }`;
+:root[${ATTR}] #split-view, :root[${ATTR}] .split-view { top: 0 !important; }`;
 
 interface WinState {
   wasFull: boolean;

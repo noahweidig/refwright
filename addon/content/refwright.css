@@ -760,6 +760,11 @@
   background-image: url("chrome://zotero/skin/16/universal/tick.svg");
   fill: var(--accent-green);
 }
+/* the focused selection is accent blue: go white there, as Zotero's own icons do */
+.virtualized-table:focus-within .row.selected .refwright-read,
+.drag-image-container .row.selected .refwright-read {
+  fill: var(--accent-white);
+}
 
 /* fix list (library health, preprint upgrade) */
 .refwright-fx-type {
@@ -799,6 +804,7 @@
 }
 
 :root[refwright-focus] #tab-bar-container,
-:root[refwright-focus] #titlebar {
+:root[refwright-focus] #titlebar,
+:root[refwright-focus] #zotero-title-bar {
   display: none !important;
 }
